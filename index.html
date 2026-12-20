@@ -1,0 +1,244 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>K9 Sports Lounge | Ambala</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Arial,sans-serif;background:#090909;color:#fff}
+header{background:#111;padding:18px 7%;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10;border-bottom:1px solid #30250c}
+.logo{font-size:25px;font-weight:900;color:#e8b84b}
+nav a{color:white;text-decoration:none;margin-left:18px;font-size:14px}
+.hero{padding:90px 8%;text-align:center;background:linear-gradient(#000b,#000d),linear-gradient(120deg,#332509,#080808)}
+.hero h1{font-size:48px;color:#edc15a;margin-bottom:15px}
+.hero p{color:#ccc;font-size:17px;line-height:1.7}
+.btn{display:inline-block;background:#e8b84b;color:#111;padding:14px 24px;border:0;border-radius:6px;font-weight:bold;text-decoration:none;cursor:pointer;margin-top:22px}
+section{padding:65px 8%}
+.heading{text-align:center;font-size:30px;color:#edc15a;margin-bottom:30px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+.card{background:#151515;border:1px solid #44351a;border-radius:12px;padding:25px;text-align:center}
+.card h3{font-size:22px;margin:12px 0;color:#edc15a}
+.price{font-size:23px;font-weight:bold;margin:15px 0}
+.card p{color:#bbb;line-height:1.6}
+form{max-width:600px;margin:auto;background:#151515;padding:25px;border-radius:12px;border:1px solid #44351a}
+input,select{width:100%;padding:13px;margin:9px 0 17px;background:#252525;color:white;border:1px solid #555;border-radius:6px}
+label{color:#edc15a;font-size:14px}
+button{font-size:15px}
+#message{margin-top:15px;line-height:1.6}
+footer{text-align:center;padding:30px;background:#111;color:#aaa;line-height:1.8}
+@media(max-width:600px){
+ header{flex-direction:column;gap:15px}
+ nav a{margin:0 7px;font-size:12px}
+ .hero h1{font-size:35px}
+ section{padding:50px 6%}
+}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">K9 SPORTS LOUNGE</div>
+<nav>
+<a href="#home">Home</a>
+<a href="#services">Services</a>
+<a href="#food">Food</a>
+<a href="#booking">Booking</a>
+</nav>
+</header>
+
+<div class="hero" id="home">
+<h1>PLAY. COMPETE. ENJOY.</h1>
+<p>Welcome to K9 Sports Lounge, Ambala.<br>
+Gaming, sports and great experiences — all in one place.</p>
+<a href="#booking" class="btn">BOOK YOUR SLOT</a>
+</div>
+
+<section id="services">
+<h2 class="heading">OUR SERVICES</h2>
+<div class="cards">
+<div class="card">
+<h3>🎮 PS5 GAMING</h3>
+<p>Enjoy an exciting gaming experience with PlayStation 5.</p>
+<div class="price">₹200 <small>/ person / hour</small></div>
+</div>
+<div class="card">
+<h3>🏓 PICKLEBALL</h3>
+<p>Enjoy pickleball with your friends.</p>
+<div class="price">₹400 <small>/ person / hour</small></div>
+</div>
+</div>
+</section>
+
+<section id="food">
+<h2 class="heading">FOOD & BEVERAGES</h2>
+<div class="card">
+<h3>🍔 FOOD & DRINKS</h3>
+<p>Enjoy food and refreshing beverages during your visit.</p>
+<p style="margin-top:12px;color:#edc15a">
+Our menu and prices will be updated soon.
+</p>
+</div>
+</section>
+
+<section id="booking">
+<h2 class="heading">BOOK YOUR SLOT</h2>
+<form id="bookingForm">
+<label>Your Name</label>
+<input id="name" type="text" placeholder="Enter your name" required>
+
+<label>Phone Number</label>
+<input id="phone" type="tel" placeholder="10-digit mobile number" pattern="[0-9]{10}" required>
+
+<label>Select Service</label>
+<select id="service" required>
+<option value="">Loading services...</option>
+</select>
+
+<label>Number of Players</label>
+<input id="players" type="number" min="1" max="10" value="1" required>
+
+<label>Booking Date</label>
+<input id="date" type="date" required>
+
+<label>Start Time</label>
+<select id="start" required>
+<option value="">Select start time</option>
+</select>
+
+<label>End Time</label>
+<select id="end" required>
+<option value="">Select end time</option>
+</select>
+
+<p id="estimate" style="color:#edc15a;margin:10px 0">Estimated amount: ₹0</p>
+
+<button class="btn" type="submit" style="width:100%">CONFIRM BOOKING</button>
+<p id="message"></p>
+</form>
+</section>
+
+<footer>
+<strong style="color:#edc15a">K9 SPORTS LOUNGE</strong><br>
+Block 1, 985, Near Vishwakarma Mandir Road,<br>
+Jogiwara, Old Town, Ambala, Haryana 134003<br>
+Opening Hours: 5:00 AM – 11:00 PM
+</footer>
+
+<script>
+const API = "https://k9-sports-lounge.santoshdhiman1982s.workers.dev";
+
+let services = [];
+
+const serviceSelect = document.getElementById("service");
+const dateInput = document.getElementById("date");
+const startSelect = document.getElementById("start");
+const endSelect = document.getElementById("end");
+const message = document.getElementById("message");
+
+const today = new Date();
+const localDate = new Date(today.getTime()-today.getTimezoneOffset()*60000)
+.toISOString().split("T")[0];
+dateInput.min = localDate;
+
+function makeTimes(){
+ startSelect.innerHTML='<option value="">Select start time</option>';
+ endSelect.innerHTML='<option value="">Select end time</option>';
+ for(let h=5;h<=22;h++){
+  let time=String(h).padStart(2,"0")+":00";
+  startSelect.add(new Option(time,time));
+ }
+ for(let h=6;h<=23;h++){
+  let time=String(h).padStart(2,"0")+":00";
+  endSelect.add(new Option(time,time));
+ }
+}
+makeTimes();
+
+async function loadServices(){
+ try{
+  const response=await fetch(API+"/api/services");
+  if(!response.ok) throw new Error("Services unavailable");
+  services=await response.json();
+  serviceSelect.innerHTML='<option value="">Choose a service</option>';
+  services.filter(s=>s.is_active!==0).forEach(s=>{
+   serviceSelect.add(new Option(s.name+" - ₹"+s.price,s.id));
+  });
+  updateEstimate();
+ }catch(e){
+  serviceSelect.innerHTML='<option value="">Unable to load services</option>';
+  message.textContent="Services load nahi ho paayi. Please refresh the page.";
+ }
+}
+loadServices();
+
+function updateEstimate(){
+ const service=services.find(s=>String(s.id)===serviceSelect.value);
+ const players=Number(document.getElementById("players").value)||1;
+ const hours=(Number(endSelect.value?.split(":")[0])||0)-
+             (Number(startSelect.value?.split(":")[0])||0);
+ if(!service||hours<=0){
+  document.getElementById("estimate").textContent="Estimated amount: ₹0";
+  return;
+ }
+ const amount=Number(service.price)*hours*players;
+ document.getElementById("estimate").textContent="Estimated amount: ₹"+amount;
+}
+serviceSelect.addEventListener("change",updateEstimate);
+document.getElementById("players").addEventListener("input",updateEstimate);
+startSelect.addEventListener("change",updateEstimate);
+endSelect.addEventListener("change",updateEstimate);
+
+dateInput.addEventListener("change",async()=>{
+ if(!serviceSelect.value)return;
+ try{
+  const url=API+"/api/availability?date="+dateInput.value+"&service_id="+serviceSelect.value;
+  const response=await fetch(url);
+  const data=await response.json();
+  if(data.closed){
+   message.textContent="Sorry! Venue is closed on this date.";
+  }else{
+   message.textContent="Availability checked. Select your preferred time.";
+  }
+ }catch(e){
+  message.textContent="Availability check nahi ho paaya. Booking submit karne par server dobara check karega.";
+ }
+});
+
+document.getElementById("bookingForm").addEventListener("submit",async(e)=>{
+ e.preventDefault();
+ message.textContent="Booking submit ho rahi hai...";
+ const payload={
+  customer_name:document.getElementById("name").value.trim(),
+  phone:document.getElementById("phone").value.trim(),
+  service_id:Number(serviceSelect.value),
+  booking_date:dateInput.value,
+  start_time:startSelect.value,
+  end_time:endSelect.value,
+  party_size:Number(document.getElementById("players").value)
+ };
+ if(!payload.service_id||payload.end_time<=payload.start_time){
+  message.textContent="Please service aur valid time select karo.";
+  return;
+ }
+ try{
+  const response=await fetch(API+"/api/bookings",{
+   method:"POST",
+   headers:{"Content-Type":"application/json"},
+   body:JSON.stringify(payload)
+  });
+  const result=await response.json();
+  if(!response.ok)throw new Error(result.error||result.message||"Booking failed");
+  message.textContent="Booking request submitted successfully! Lounge se confirmation ka wait karein.";
+  e.target.reset();
+  makeTimes();
+  updateEstimate();
+ }catch(error){
+  message.textContent="Booking nahi ho paayi: "+error.message;
+ }
+});
+</script>
+</body>
+</html>
